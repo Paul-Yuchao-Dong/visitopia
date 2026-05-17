@@ -1,0 +1,26 @@
+filters:
+  and:
+    - 'type == "article"'
+    - file.inFolder("flipradio-articles")
+formulas:
+  source_label: 'if(source == "flipradio", "FlipRadio Club", "微信公众号")'
+views:
+  - type: table
+    name: "All Articles"
+    order:
+      - file.name
+      - date
+      - formula.source_label
+    limit: 50
+  - type: table
+    name: "By Source"
+    order:
+      - date
+      - file.name
+    groupBy:
+      property: source
+  - type: list
+    name: "Latest"
+    order:
+      - date
+    limit: 20
